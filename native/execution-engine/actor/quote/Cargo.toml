@@ -1,0 +1,17 @@
+[package]
+name = "actor-exact-output"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+orca_whirlpools_core = { version = "=2.1.1", default-features = false, features = ["swap"] }
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+overflow-checks = true
+strip = true
